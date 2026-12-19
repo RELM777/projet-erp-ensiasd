@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ensiasd_filiere_view_list" model="ir.ui.view">
+        <field name="name">ensiasd.filiere.view.list</field>
+        <field name="model">ensiasd.filiere</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="coordinator_id" widget="many2one_avatar_employee"/>
+                <field name="student_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="ensiasd_filiere_view_form" model="ir.ui.view">
+        <field name="name">ensiasd.filiere.view.form</field>
+        <field name="model">ensiasd.filiere</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_students" type="object" class="oe_stat_button" icon="school">
+                            <field name="student_count" string="Étudiants" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archivée" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="ex. Sciences des Données, Big Data &amp; IA"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="coordinator_id"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Modules" name="modules">
+                            <field name="module_ids">
+                                <list>
+                                    <field name="code"/>
+                                    <field name="name"/>
+                                    <field name="semester"/>
+                                    <field name="hours"/>
+                                    <field name="coefficient"/>
+                                    <field name="responsible_id"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="ensiasd_filiere_action" model="ir.actions.act_window">
+        <field name="name">Filières</field>
+        <field name="res_model">ensiasd.filiere</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

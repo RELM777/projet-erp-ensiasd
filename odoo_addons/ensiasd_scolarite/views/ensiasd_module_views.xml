@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ensiasd_module_view_list" model="ir.ui.view">
+        <field name="name">ensiasd.module.view.list</field>
+        <field name="model">ensiasd.module</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="semester"/>
+                <field name="hours" sum="Total"/>
+                <field name="coefficient"/>
+                <field name="responsible_id" widget="many2one_avatar_employee"/>
+                <field name="filiere_ids" widget="many2many_tags"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="ensiasd_module_view_form" model="ir.ui.view">
+        <field name="name">ensiasd.module.view.form</field>
+        <field name="model">ensiasd.module</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archivé" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="ex. Machine Learning"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="semester"/>
+                            <field name="hours"/>
+                            <field name="coefficient"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="responsible_id"/>
+                            <field name="teacher_ids" widget="many2many_tags"/>
+                            <field name="filiere_ids" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Supports de cours" name="cours">
+                            <field name="cours_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="teacher_id"/>
+                                    <field name="summary_state" widget="badge"
+                                           decoration-success="summary_state == 'done'"
+                                           decoration-warning="summary_state == 'outdated'"
+                                           decoration-danger="summary_state == 'error'"/>
+                                    <field name="is_published"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="ensiasd_module_view_search" model="ir.ui.view">
+        <field name="name">ensiasd.module.view.search</field>
+        <field name="model">ensiasd.module</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', ('code', 'ilike', self), ('name', 'ilike', self)]"/>
+                <field name="filiere_ids"/>
+                <field name="teacher_ids"/>
+                <separator/>
+                <filter string="Archivés" name="inactive" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Semestre" name="group_semester" context="{'group_by': 'semester'}"/>
+                    <filter string="Responsable" name="group_responsible" context="{'group_by': 'responsible_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="ensiasd_module_action" model="ir.actions.act_window">
+        <field name="name">Modules</field>
+        <field name="res_model">ensiasd.module</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,62 @@
+{
+  "reference": "La régression linéaire est une méthode supervisée qui prédit une variable continue comme combinaison linéaire de variables explicatives ; ses coefficients sont estimés par les moindres carrés, qui minimisent la somme des carrés des résidus. Le modèle suppose linéarité, erreurs indépendantes, homoscédasticité et erreurs de moyenne nulle ; la multicolinéarité rend les coefficients instables. On l'évalue avec R2 (part de variance expliquée) et MSE/RMSE calculées sur des données de test, et la validation croisée en k blocs estime l'erreur de généralisation. Pour limiter le surapprentissage, la régularisation pénalise les coefficients : Ridge (norme L2) les réduit, Lasso (norme L1) peut les annuler et sélectionne des variables ; lambda se choisit par validation croisée.",
+  "faits": [
+    [
+      "moindres carrés",
+      "moindres carres"
+    ],
+    [
+      "résidus",
+      "residus"
+    ],
+    [
+      "homoscédasticité",
+      "homoscedasticite",
+      "variance constante"
+    ],
+    [
+      "multicolinéarité",
+      "multicolinearite"
+    ],
+    [
+      "r2",
+      "coefficient de détermination",
+      "coefficient de determination"
+    ],
+    [
+      "mse",
+      "erreur quadratique"
+    ],
+    [
+      "données de test",
+      "donnees de test",
+      "jeu de test"
+    ],
+    [
+      "validation croisée",
+      "validation croisee"
+    ],
+    [
+      "surapprentissage",
+      "sur-apprentissage",
+      "overfitting"
+    ],
+    [
+      "ridge"
+    ],
+    [
+      "lasso"
+    ],
+    [
+      "sélection de variables",
+      "selection de variables",
+      "sélectionne",
+      "selectionne"
+    ],
+    [
+      "lambda",
+      "hyperparamètre",
+      "hyperparametre"
+    ]
+  ]
+}

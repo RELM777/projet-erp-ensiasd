@@ -1,0 +1,15 @@
+id,code,name,semester,hours,coefficient,responsible_id/id,teacher_ids/id,filiere_ids/id
+ensiasd_mod_m01,M01,Systèmes de gestion de bases de données,s1,48,3,ensiasd_prof_p01,ensiasd_prof_p01,"ensiasd_fil_sdbdia,ensiasd_fil_sitcn,ensiasd_fil_il"
+ensiasd_mod_m02,M02,Anglais technique,s1,32,1,ensiasd_prof_p02,ensiasd_prof_p02,"ensiasd_fil_sdbdia,ensiasd_fil_sitcn,ensiasd_fil_il"
+ensiasd_mod_m03,M03,ERP et systèmes d'information,s1,42,2,ensiasd_prof_p03,ensiasd_prof_p03,"ensiasd_fil_sdbdia,ensiasd_fil_sitcn,ensiasd_fil_il"
+ensiasd_mod_m04,M04,Machine Learning,s1,56,4,ensiasd_prof_p04,ensiasd_prof_p04,ensiasd_fil_sdbdia
+ensiasd_mod_m05,M05,Big Data et écosystème Hadoop,s1,48,3,ensiasd_prof_p05,ensiasd_prof_p05,ensiasd_fil_sdbdia
+ensiasd_mod_m06,M06,Statistiques inférentielles,s1,42,3,ensiasd_prof_p06,ensiasd_prof_p06,ensiasd_fil_sdbdia
+ensiasd_mod_m07,M07,Programmation Python,s1,42,2,ensiasd_prof_p05,ensiasd_prof_p05,"ensiasd_fil_sdbdia,ensiasd_fil_sitcn"
+ensiasd_mod_m08,M08,Cryptographie,s1,48,4,ensiasd_prof_p07,ensiasd_prof_p07,ensiasd_fil_sitcn
+ensiasd_mod_m09,M09,Sécurité des réseaux,s1,48,3,ensiasd_prof_p08,ensiasd_prof_p08,ensiasd_fil_sitcn
+ensiasd_mod_m10,M10,Administration des systèmes Linux,s1,42,2,ensiasd_prof_p09,ensiasd_prof_p09,ensiasd_fil_sitcn
+ensiasd_mod_m14,M14,Réseaux informatiques,s1,42,2,ensiasd_prof_p08,ensiasd_prof_p08,"ensiasd_fil_sitcn,ensiasd_fil_il"
+ensiasd_mod_m11,M11,Génie logiciel et UML,s1,48,3,ensiasd_prof_p03,ensiasd_prof_p03,ensiasd_fil_il
+ensiasd_mod_m12,M12,Développement web avancé,s1,48,3,ensiasd_prof_p10,ensiasd_prof_p10,ensiasd_fil_il
+ensiasd_mod_m13,M13,Programmation Java et JEE,s1,56,4,ensiasd_prof_p10,ensiasd_prof_p10,ensiasd_fil_il

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ensiasd_note_view_list" model="ir.ui.view">
+        <field name="name">ensiasd.note.view.list</field>
+        <field name="model">ensiasd.note</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" decoration-muted="result == 'pending'">
+                <field name="student_cne" optional="show"/>
+                <field name="student_id"/>
+                <field name="filiere_id" optional="show"/>
+                <field name="module_id"/>
+                <field name="coefficient" optional="hide"/>
+                <field name="grade_cc" readonly="cc_state != 'graded'"/>
+                <field name="cc_state"/>
+                <field name="grade_exam" readonly="exam_state != 'graded'"/>
+                <field name="exam_state"/>
+                <field name="grade_final" invisible="result == 'pending'"/>
+                <field name="result" widget="badge"
+                       decoration-success="result == 'validated'" decoration-danger="result == 'retake'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="ensiasd_note_view_search" model="ir.ui.view">
+        <field name="name">ensiasd.note.view.search</field>
+        <field name="model">ensiasd.note</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="student_id" filter_domain="['|', ('student_id', 'ilike', self), ('student_cne', 'ilike', self)]"/>
+                <field name="module_id"/>
+                <field name="filiere_id"/>
+                <separator/>
+                <filter string="Validé" name="validated" domain="[('result', '=', 'validated')]"/>
+                <filter string="Rattrapage" name="retake" domain="[('result', '=', 'retake')]"/>
+                <filter string="Incomplet" name="pending" domain="[('result', '=', 'pending')]"/>
+                <group>
+                    <filter string="Module" name="group_module" context="{'group_by': 'module_id'}"/>
+                    <filter string="Filière" name="group_filiere" context="{'group_by': 'filiere_id'}"/>
+                    <filter string="Étudiant" name="group_student" context="{'group_by': 'student_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="ensiasd_note_view_pivot" model="ir.ui.view">
+        <field name="name">ensiasd.note.view.pivot</field>
+        <field name="model">ensiasd.note</field>
+        <field name="arch" type="xml">
+            <pivot string="Moyennes par module et filière">
+                <field name="module_id" type="row"/>
+                <field name="filiere_id" type="col"/>
+                <field name="grade_final" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="ensiasd_note_view_graph" model="ir.ui.view">
+        <field name="name">ensiasd.note.view.graph</field>
+        <field name="model">ensiasd.note</field>
+        <field name="arch" type="xml">
+            <graph string="Résultats" type="bar" stacked="1">
+                <field name="module_id"/>
+                <field name="result"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="ensiasd_note_action" model="ir.actions.act_window">
+        <field name="name">Notes</field>
+        <field name="res_model">ensiasd.note</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="context">{'search_default_group_module': 1}</field>
+    </record>
+</odoo>

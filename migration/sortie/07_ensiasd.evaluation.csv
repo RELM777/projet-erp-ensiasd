@@ -1,0 +1,45 @@
+id,name,evaluation_type,filiere_id/id,module_id/id,date_start,duration,room,supervisor_ids/id
+ensiasd_eval_cc01,CC01,controle,ensiasd_fil_il,ensiasd_mod_m13,2025-11-03 09:00:00,90,Salle 2,"ensiasd_prof_p02,ensiasd_prof_p09"
+ensiasd_eval_cc02,CC02,controle,ensiasd_fil_sdbdia,ensiasd_mod_m01,2025-11-03 14:30:00,90,Salle 2,"ensiasd_prof_p01,ensiasd_prof_p03"
+ensiasd_eval_cc03,CC03,controle,ensiasd_fil_sitcn,ensiasd_mod_m07,2025-11-03 14:30:00,90,Salle 3,"ensiasd_prof_p02,ensiasd_prof_p05"
+ensiasd_eval_cc04,CC04,controle,ensiasd_fil_sdbdia,ensiasd_mod_m05,2025-11-04 09:00:00,90,Amphi B,"ensiasd_prof_p02,ensiasd_prof_p05"
+ensiasd_eval_cc05,CC05,controle,ensiasd_fil_sitcn,ensiasd_mod_m01,2025-11-04 09:00:00,90,Salle 1,ensiasd_prof_p10
+ensiasd_eval_cc06,CC06,controle,ensiasd_fil_il,ensiasd_mod_m11,2025-11-04 14:30:00,90,Salle 1,ensiasd_prof_p05
+ensiasd_eval_cc07,CC07,controle,ensiasd_fil_sitcn,ensiasd_mod_m03,2025-11-05 14:30:00,90,Salle 3,"ensiasd_prof_p03,ensiasd_prof_p05"
+ensiasd_eval_cc08,CC08,controle,ensiasd_fil_sitcn,ensiasd_mod_m02,2025-11-07 09:00:00,90,,"ensiasd_prof_p04,ensiasd_prof_p08"
+ensiasd_eval_cc09,CC09,controle,ensiasd_fil_sdbdia,ensiasd_mod_m03,2025-11-07 14:30:00,90,Salle 3,"ensiasd_prof_p07,ensiasd_prof_p10"
+ensiasd_eval_cc10,CC10,controle,ensiasd_fil_il,ensiasd_mod_m12,2025-11-10 09:00:00,90,Salle 2,"ensiasd_prof_p05,ensiasd_prof_p06"
+ensiasd_eval_cc11,CC11,controle,ensiasd_fil_sitcn,ensiasd_mod_m08,2025-11-10 09:00:00,90,Salle 1,ensiasd_prof_p01
+ensiasd_eval_cc12,CC12,controle,ensiasd_fil_il,ensiasd_mod_m01,2025-11-11 09:00:00,90,Salle 1,ensiasd_prof_p01
+ensiasd_eval_cc13,CC13,controle,ensiasd_fil_sdbdia,ensiasd_mod_m02,2025-11-11 09:00:00,90,Salle 3,"ensiasd_prof_p03,ensiasd_prof_p05"
+ensiasd_eval_cc14,CC14,controle,ensiasd_fil_sitcn,ensiasd_mod_m09,2025-11-12 09:00:00,90,Salle 3,"ensiasd_prof_p04,ensiasd_prof_p09"
+ensiasd_eval_cc15,CC15,controle,ensiasd_fil_il,ensiasd_mod_m14,2025-11-12 14:30:00,90,Salle 1,"ensiasd_prof_p07,ensiasd_prof_p10"
+ensiasd_eval_cc16,CC16,controle,ensiasd_fil_sdbdia,ensiasd_mod_m04,2025-11-12 14:30:00,90,Salle 2,"ensiasd_prof_p01,ensiasd_prof_p06"
+ensiasd_eval_cc17,CC17,controle,ensiasd_fil_il,ensiasd_mod_m03,2025-11-13 09:00:00,90,Salle 1,"ensiasd_prof_p05,ensiasd_prof_p08"
+ensiasd_eval_cc18,CC18,controle,ensiasd_fil_sdbdia,ensiasd_mod_m06,2025-11-13 14:30:00,90,Amphi A,"ensiasd_prof_p04,ensiasd_prof_p08"
+ensiasd_eval_cc19,CC19,controle,ensiasd_fil_sitcn,ensiasd_mod_m10,2025-11-13 14:30:00,90,,"ensiasd_prof_p03,ensiasd_prof_p07"
+ensiasd_eval_cc20,CC20,controle,ensiasd_fil_sdbdia,ensiasd_mod_m07,2025-11-14 09:00:00,90,Salle 1,"ensiasd_prof_p06,ensiasd_prof_p10"
+ensiasd_eval_cc21,CC21,controle,ensiasd_fil_sitcn,ensiasd_mod_m14,2025-11-14 09:00:00,90,Salle 3,"ensiasd_prof_p04,ensiasd_prof_p05"
+ensiasd_eval_cc22,CC22,controle,ensiasd_fil_il,ensiasd_mod_m02,2025-11-14 14:30:00,90,Amphi B,"ensiasd_prof_p01,ensiasd_prof_p08"
+ensiasd_eval_ex01,EX01,examen,ensiasd_fil_il,ensiasd_mod_m02,2026-01-05 09:00:00,120,Salle 1,"ensiasd_prof_p04,ensiasd_prof_p09"
+ensiasd_eval_ex02,EX02,examen,ensiasd_fil_sdbdia,ensiasd_mod_m05,2026-01-05 14:30:00,120,Salle 3,ensiasd_prof_p01
+ensiasd_eval_ex03,EX03,examen,ensiasd_fil_sitcn,ensiasd_mod_m14,2026-01-05 14:30:00,120,Amphi B,"ensiasd_prof_p02,ensiasd_prof_p09"
+ensiasd_eval_ex04,EX04,examen,ensiasd_fil_il,ensiasd_mod_m13,2026-01-06 09:00:00,120,Amphi A,"ensiasd_prof_p05,ensiasd_prof_p07"
+ensiasd_eval_ex05,EX05,examen,ensiasd_fil_sdbdia,ensiasd_mod_m01,2026-01-06 09:00:00,120,,"ensiasd_prof_p06,ensiasd_prof_p09"
+ensiasd_eval_ex06,EX06,examen,ensiasd_fil_sdbdia,ensiasd_mod_m03,2026-01-07 09:00:00,120,Amphi A,"ensiasd_prof_p03,ensiasd_prof_p09"
+ensiasd_eval_ex07,EX07,examen,ensiasd_fil_sitcn,ensiasd_mod_m09,2026-01-07 09:00:00,120,Salle 1,
+ensiasd_eval_ex08,EX08,examen,ensiasd_fil_il,ensiasd_mod_m01,2026-01-07 14:30:00,120,Amphi B,"ensiasd_prof_p07,ensiasd_prof_p08"
+ensiasd_eval_ex09,EX09,examen,ensiasd_fil_il,ensiasd_mod_m12,2026-01-08 09:00:00,120,Amphi A,"ensiasd_prof_p01,ensiasd_prof_p10"
+ensiasd_eval_ex10,EX10,examen,ensiasd_fil_sitcn,ensiasd_mod_m01,2026-01-08 09:00:00,120,Salle 1,"ensiasd_prof_p03,ensiasd_prof_p08"
+ensiasd_eval_ex11,EX11,examen,ensiasd_fil_sdbdia,ensiasd_mod_m04,2026-01-09 09:00:00,120,Salle 3,"ensiasd_prof_p07,ensiasd_prof_p09"
+ensiasd_eval_ex12,EX12,examen,ensiasd_fil_sitcn,ensiasd_mod_m10,2026-01-09 09:00:00,120,Salle 1,"ensiasd_prof_p03,ensiasd_prof_p04"
+ensiasd_eval_ex13,EX13,examen,ensiasd_fil_il,ensiasd_mod_m03,2026-01-09 14:30:00,120,Salle 3,"ensiasd_prof_p02,ensiasd_prof_p08"
+ensiasd_eval_ex14,EX14,examen,ensiasd_fil_sitcn,ensiasd_mod_m03,2026-01-12 14:30:00,120,Salle 3,"ensiasd_prof_p03,ensiasd_prof_p04"
+ensiasd_eval_ex15,EX15,examen,ensiasd_fil_sdbdia,ensiasd_mod_m07,2026-01-13 09:00:00,120,Salle 3,"ensiasd_prof_p03,ensiasd_prof_p09"
+ensiasd_eval_ex16,EX16,examen,ensiasd_fil_sitcn,ensiasd_mod_m02,2026-01-13 09:00:00,120,,ensiasd_prof_p06
+ensiasd_eval_ex17,EX17,examen,ensiasd_fil_il,ensiasd_mod_m14,2026-01-15 14:30:00,120,Salle 3,"ensiasd_prof_p06,ensiasd_prof_p10"
+ensiasd_eval_ex18,EX18,examen,ensiasd_fil_sdbdia,ensiasd_mod_m06,2026-01-15 14:30:00,120,Amphi B,"ensiasd_prof_p04,ensiasd_prof_p07"
+ensiasd_eval_ex19,EX19,examen,ensiasd_fil_sitcn,ensiasd_mod_m07,2026-01-15 14:30:00,120,Salle 1,"ensiasd_prof_p02,ensiasd_prof_p03"
+ensiasd_eval_ex20,EX20,examen,ensiasd_fil_il,ensiasd_mod_m11,2026-01-16 09:00:00,120,Salle 2,"ensiasd_prof_p03,ensiasd_prof_p06"
+ensiasd_eval_ex21,EX21,examen,ensiasd_fil_sdbdia,ensiasd_mod_m02,2026-01-16 14:30:00,120,Salle 1,"ensiasd_prof_p06,ensiasd_prof_p10"
+ensiasd_eval_ex22,EX22,examen,ensiasd_fil_sitcn,ensiasd_mod_m08,2026-01-16 14:30:00,120,Amphi A,"ensiasd_prof_p01,ensiasd_prof_p03"

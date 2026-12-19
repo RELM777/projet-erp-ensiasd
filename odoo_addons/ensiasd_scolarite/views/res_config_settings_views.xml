@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.ensiasd_scolarite</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="80"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Scolarité" string="Scolarité" name="ensiasd_scolarite"
+                     groups="ensiasd_scolarite.group_ensiasd_admin">
+                    <block title="Résumé de cours par IA (Google Gemini)" name="ensiasd_ai_container">
+                        <setting id="ensiasd_gemini_key" string="Clé API Gemini"
+                                 help="Clé créée sur Google AI Studio (aistudio.google.com). Elle reste côté serveur.">
+                            <field name="ensiasd_gemini_api_key" password="True" placeholder="AQ... ou AIza..."/>
+                            <div class="mt-2">
+                                <button name="action_ensiasd_test_gemini" type="object" string="Tester la connexion"
+                                        icon="send" class="btn-link"/>
+                            </div>
+                        </setting>
+                        <setting id="ensiasd_gemini_model" string="Modèle"
+                                 help="Identifiant du modèle, ex. gemini-3.8-flash ou gemini-3.5-flash-lite (moins coûteux).">
+                            <field name="ensiasd_gemini_model"/>
+                        </setting>
+                        <setting id="ensiasd_summary_length" string="Longueur du résumé">
+                            <field name="ensiasd_summary_length"/>
+                        </setting>
+                        <setting id="ensiasd_summary_language" string="Langue du résumé">
+                            <field name="ensiasd_summary_language"/>
+                        </setting>
+                    </block>
+                    <block title="Notes" name="ensiasd_notes_container">
+                        <setting id="ensiasd_passing_grade" string="Note de validation"
+                                 help="Note finale minimale (sur 20) pour valider un module. S'applique aux notes saisies ou modifiées ensuite.">
+                            <field name="ensiasd_passing_grade"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="res_config_settings_action_ensiasd" model="ir.actions.act_window">
+        <field name="name">Paramètres</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'ensiasd_scolarite'}</field>
+    </record>
+</odoo>

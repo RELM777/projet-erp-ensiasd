@@ -1,0 +1,46 @@
+id,name,ensiasd_is_student,ensiasd_cne,ensiasd_cin,ensiasd_gender,ensiasd_birthdate,email,phone,street,city,country_id/id,ensiasd_filiere_id/id,ensiasd_enrollment_date
+ensiasd_etu_d135158025,BOUZID Mehdi,True,D135158025,XB699385,m,2003-07-13,mehdi.bouzid@edu.uiz.ac.ma,+212700558902,"N° 107, Résidence Al Amal",Inezgane,base.ma,ensiasd_fil_sdbdia,2025-09-02
+ensiasd_etu_d133027004,GUESSOUS Sara,True,D133027004,XB748655,f,2003-01-19,sara.guessous@edu.uiz.ac.ma,+212700183180,"N° 68, Hay Mohammadi",Ouled Teima,base.ma,ensiasd_fil_sdbdia,2025-09-08
+ensiasd_etu_d131749254,BENALI Kawtar,True,D131749254,XB944039,f,2004-08-15,kawtar.benali@edu.uiz.ac.ma,,"N° 133, Hay Mohammadi",Tiznit,base.ma,ensiasd_fil_sdbdia,2025-09-08
+ensiasd_etu_d135505293,KABBAJ Khalid,True,D135505293,XC279027,m,2004-12-10,khalid.kabbaj@edu.uiz.ac.ma,+212700855797,"N° 25, Résidence Al Amal",Taroudant,base.ma,ensiasd_fil_sdbdia,2025-09-04
+ensiasd_etu_d136993671,BENJELLOUN Houda,True,D136993671,XA261365,f,2002-07-10,houda.benjelloun@edu.uiz.ac.ma,+212700677043,"N° 85, Hay Mohammadi",Agadir,base.ma,ensiasd_fil_sdbdia,2025-09-09
+ensiasd_etu_d133596457,EL AMRANI Ayoub,True,D133596457,XA719982,m,2003-12-22,ayoub.elamrani@edu.uiz.ac.ma,+212600368785,"N° 144, Hay El Houda",Inezgane,base.ma,ensiasd_fil_sdbdia,2025-09-10
+ensiasd_etu_d131086085,CHAOUKI Soukaina,True,D131086085,XA644854,f,2005-06-25,soukaina.chaouki@edu.uiz.ac.ma,+212700582798,"N° 193, Quartier Lastah",Taroudant,base.ma,ensiasd_fil_sdbdia,2025-09-12
+ensiasd_etu_d136258696,FAOUZI Yassine,True,D136258696,XC317040,m,2003-08-27,yassine.faouzi@edu.uiz.ac.ma,+212700702868,"N° 143, Hay Salam",Taroudant,base.ma,ensiasd_fil_sdbdia,2025-09-02
+ensiasd_etu_d139254204,ALAOUI Younes,True,D139254204,,m,2004-06-12,younes.alaoui@edu.uiz.ac.ma,+212600111186,"N° 176, Hay Al Massira",Inezgane,base.ma,ensiasd_fil_sdbdia,2025-09-06
+ensiasd_etu_d133262652,HASSOUNI Hamza,True,D133262652,XC753622,m,2005-07-14,hamza.hassouni@edu.uiz.ac.ma,+212600531236,"N° 81, Lotissement Al Wifak",Inezgane,base.ma,ensiasd_fil_sdbdia,2025-09-10
+ensiasd_etu_d134740105,OUBELLA Soufiane,True,D134740105,XB452760,m,2003-10-07,soufiane.oubella@edu.uiz.ac.ma,+212600273529,"N° 66, Hay Al Massira",Inezgane,base.ma,ensiasd_fil_sdbdia,2025-09-01
+ensiasd_etu_d138935346,LAHLOU Asmae,True,D138935346,XB581104,f,2004-04-28,asmae.lahlou@edu.uiz.ac.ma,+212600060095,"N° 25, Hay Salam",Tiznit,base.ma,ensiasd_fil_sdbdia,2025-09-01
+ensiasd_etu_d133201443,BOUHLAL Imane,True,D133201443,XA727278,f,2002-07-12,imane.bouhlal@edu.uiz.ac.ma,+212700330274,"N° 200, Hay Mohammadi",Taroudant,base.ma,ensiasd_fil_sdbdia,2025-09-10
+ensiasd_etu_d139467819,BAHAJ Meryem,True,D139467819,XB344660,f,2003-10-10,meryem.bahaj@edu.uiz.ac.ma,+212600622914,"N° 119, Hay Mohammadi",Agadir,base.ma,ensiasd_fil_sdbdia,2025-09-11
+ensiasd_etu_d135876803,MOUTAOUAKIL Ismail,True,D135876803,XC811457,m,2004-02-06,ismail.moutaouakil@edu.uiz.ac.ma,+212700407945,"N° 75, Résidence Al Amal",Taroudant,base.ma,ensiasd_fil_sdbdia,2025-09-06
+ensiasd_etu_d132416554,DAOUDI Ghita,True,D132416554,XC845414,f,2004-06-13,ghita.daoudi@edu.uiz.ac.ma,+212600295101,"N° 178, Lotissement Al Wifak",Agadir,base.ma,ensiasd_fil_sitcn,2025-09-05
+ensiasd_etu_d138009167,AIT OUFKIR Amine,True,D138009167,XB172884,m,2004-05-03,amine.aitoufkir@edu.uiz.ac.ma,+212700614052,"N° 232, Hay Al Massira",Taroudant,base.ma,ensiasd_fil_sitcn,2025-09-09
+ensiasd_etu_d133686393,WAHBI Tarik,True,D133686393,XA673942,m,2005-02-22,tarik.wahbi@edu.uiz.ac.ma,+212600756734,"N° 29, Hay Salam",Agadir,base.ma,ensiasd_fil_sitcn,2025-09-10
+ensiasd_etu_d133270731,AKHROUF Ilyas,True,D133270731,XA518546,m,2002-03-18,ilyas.akhrouf@edu.uiz.ac.ma,+212600547968,"N° 91, Quartier Lastah",Taroudant,base.ma,ensiasd_fil_sitcn,2025-09-11
+ensiasd_etu_d136133900,ERRAJI Khadija,True,D136133900,XA135811,f,2004-05-19,khadija.erraji@edu.uiz.ac.ma,+212600373263,"N° 107, Hay Mohammadi",Taroudant,base.ma,ensiasd_fil_sitcn,2025-09-07
+ensiasd_etu_d139517824,ZIANI Chaimae,True,D139517824,XB304990,f,2005-09-18,chaimae.ziani@edu.uiz.ac.ma,+212600812549,"N° 33, Hay Salam",Agadir,base.ma,ensiasd_fil_sitcn,2025-09-09
+ensiasd_etu_d137912869,EL HARTI Badr,True,D137912869,XC778670,m,2005-01-13,badr.elharti@edu.uiz.ac.ma,+212700932337,"N° 66, Résidence Al Amal",Taroudant,base.ma,ensiasd_fil_sitcn,2025-09-03
+ensiasd_etu_d137549947,HAMDAOUI Achraf,True,D137549947,XA281785,m,2002-02-03,achraf.hamdaoui@edu.uiz.ac.ma,+212700567436,"N° 123, Hay Mohammadi",Agadir,base.ma,ensiasd_fil_sitcn,2025-09-05
+ensiasd_etu_d133492025,RAHMOUNI Walid,True,D133492025,XA147434,m,2005-07-07,walid.rahmouni@edu.uiz.ac.ma,,"N° 46, Quartier Lastah",Agadir,base.ma,ensiasd_fil_sitcn,2025-09-01
+ensiasd_etu_d139724671,OUAZZANI Hiba,True,D139724671,XB779719,f,2005-07-20,hiba.ouazzani@edu.uiz.ac.ma,+212700058988,"N° 169, Résidence Al Amal",Inezgane,base.ma,ensiasd_fil_sitcn,2025-09-01
+ensiasd_etu_d134300029,NASSIRI Othmane,True,D134300029,XB671229,m,2002-04-30,othmane.nassiri@edu.uiz.ac.ma,+212600712133,"N° 131, Résidence Al Amal",Agadir,base.ma,ensiasd_fil_sitcn,2025-09-03
+ensiasd_etu_d137308337,CHAFIK Fatima Zahra,True,D137308337,XC979734,f,2004-01-08,fatimazahra.chafik@edu.uiz.ac.ma,+212600588870,"N° 213, Lotissement Al Wifak",Ouled Teima,base.ma,ensiasd_fil_sitcn,2025-09-06
+ensiasd_etu_d131237093,SQALLI Oumaima,True,D131237093,XB150528,f,2004-01-06,oumaima.sqalli@edu.uiz.ac.ma,+212700667954,"N° 118, Quartier Lastah",Taroudant,base.ma,ensiasd_fil_sitcn,2025-09-08
+ensiasd_etu_d132780632,YACOUBI Aya,True,D132780632,XA573768,f,2002-11-21,aya.yacoubi@edu.uiz.ac.ma,+212700161249,"N° 125, Hay Al Massira",Taroudant,base.ma,ensiasd_fil_sitcn,2025-09-06
+ensiasd_etu_d137532175,KHALFI Brahim,True,D137532175,XA891370,m,2005-08-01,brahim.khalfi@edu.uiz.ac.ma,+212600088297,"N° 77, Lotissement Al Wifak",Tiznit,base.ma,ensiasd_fil_sitcn,2025-09-09
+ensiasd_etu_d132232006,SEBTI Marouane,True,D132232006,XA771982,m,2002-07-26,marouane.sebti@edu.uiz.ac.ma,+212600559326,"N° 56, Résidence Al Amal",Inezgane,base.ma,ensiasd_fil_il,2025-09-12
+ensiasd_etu_d131861935,ABOULKACEM Anas,True,D131861935,XC297687,m,2002-04-02,anas.aboulkacem@edu.uiz.ac.ma,+212700399069,"N° 138, Quartier Lastah",Taroudant,base.ma,ensiasd_fil_il,2025-09-11
+ensiasd_etu_d136821993,RIFAI Malak,True,D136821993,XC607343,f,2002-08-03,malak.rifai@edu.uiz.ac.ma,+212600148784,"N° 188, Hay Mohammadi",Inezgane,base.ma,ensiasd_fil_il,2025-09-06
+ensiasd_etu_d136929115,FILALI Reda,True,D136929115,XB845480,m,2002-03-27,reda.filali@edu.uiz.ac.ma,+212600170090,"N° 231, Lotissement Al Wifak",Inezgane,base.ma,ensiasd_fil_il,2025-09-05
+ensiasd_etu_d131432688,MEZIANE Nabil,True,D131432688,XB811599,m,2002-10-02,nabil.meziane@edu.uiz.ac.ma,+212700197863,"N° 192, Hay El Houda",Taroudant,base.ma,ensiasd_fil_il,2025-09-01
+ensiasd_etu_d131429199,JABRI Zakaria,True,D131429199,,m,2003-12-30,zakaria.jabri@edu.uiz.ac.ma,+212600757051,"N° 133, Hay Al Massira",Aït Melloul,base.ma,ensiasd_fil_il,2025-09-03
+ensiasd_etu_d139562887,ZEROUALI Siham,True,D139562887,XC235412,f,2002-10-24,siham.zerouali@edu.uiz.ac.ma,+212600029798,"N° 228, Hay Al Massira",Agadir,base.ma,ensiasd_fil_il,2025-09-09
+ensiasd_etu_d138986364,DRISSI Salma,True,D138986364,XB777015,f,2002-05-11,salma.drissi@edu.uiz.ac.ma,+212700317350,"N° 56, Quartier Lastah",Taroudant,base.ma,ensiasd_fil_il,2025-09-03
+ensiasd_etu_d136498901,AIT BRAHIM Nouhaila,True,D136498901,XA655678,f,2002-08-06,nouhaila.aitbrahim@edu.uiz.ac.ma,,"N° 28, Résidence Al Amal",Agadir,base.ma,ensiasd_fil_il,2025-09-12
+ensiasd_etu_d136094766,NACIRI Wiam,True,D136094766,XB329348,f,2003-06-22,wiam.naciri@edu.uiz.ac.ma,+212700679000,"N° 31, Lotissement Al Wifak",Inezgane,base.ma,ensiasd_fil_il,2025-09-08
+ensiasd_etu_d138552102,SAIDI Hajar,True,D138552102,XA923560,f,2005-02-11,hajar.saidi@edu.uiz.ac.ma,+212600868895,"N° 92, Hay El Houda",Aït Melloul,base.ma,ensiasd_fil_il,2025-09-08
+ensiasd_etu_d136470089,TOUHAMI Ikram,True,D136470089,XA641959,f,2002-05-22,ikram.touhami@edu.uiz.ac.ma,+212600847688,"N° 127, Résidence Al Amal",Inezgane,base.ma,ensiasd_fil_il,2025-09-05
+ensiasd_etu_d133036298,IDRISSI Adil,True,D133036298,XC244411,m,,adil.idrissi@edu.uiz.ac.ma,+212600340789,"N° 111, Quartier Lastah",Inezgane,base.ma,ensiasd_fil_il,2025-09-09
+ensiasd_etu_d139347833,QASMI Said,True,D139347833,XB268181,m,2005-09-07,said.qasmi@edu.uiz.ac.ma,+212700422648,"N° 81, Hay Salam",Agadir,base.ma,ensiasd_fil_il,2025-09-04
+ensiasd_etu_d138827960,OUKACHA Zineb,True,D138827960,XA793342,f,2003-12-15,zineb.oukacha@edu.uiz.ac.ma,+212700429601,"N° 213, Résidence Al Amal",Marrakech,base.ma,ensiasd_fil_il,2025-09-10

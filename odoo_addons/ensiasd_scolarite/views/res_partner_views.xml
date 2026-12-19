@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_partner_view_list_ensiasd_student" model="ir.ui.view">
+        <field name="name">res.partner.view.list.ensiasd.student</field>
+        <field name="model">res.partner</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <list>
+                <header>
+                    <button name="action_ensiasd_create_user" type="object" string="Créer les comptes utilisateurs"
+                            groups="ensiasd_scolarite.group_ensiasd_admin"/>
+                </header>
+                <field name="ensiasd_cne"/>
+                <field name="name" string="Nom et prénom"/>
+                <field name="ensiasd_filiere_id"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="city" optional="hide"/>
+                <field name="ensiasd_average" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="res_partner_view_form_ensiasd_student" model="ir.ui.view">
+        <field name="name">res.partner.view.form.ensiasd.student</field>
+        <field name="model">res.partner</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <form string="Étudiant">
+                <header>
+                    <button name="action_ensiasd_create_user" type="object" string="Créer le compte utilisateur"
+                            class="btn-primary" groups="ensiasd_scolarite.group_ensiasd_admin"
+                            invisible="user_ids or not id"/>
+                </header>
+                <sheet>
+                    <field name="ensiasd_is_student" invisible="1"/>
+                    <field name="user_ids" invisible="1"/>
+                    <field name="is_company" invisible="1"/>
+                    <div class="oe_title">
+                        <label for="name" string="Nom et prénom"/>
+                        <h1><field name="name" placeholder="NOM Prénom"/></h1>
+                    </div>
+                    <group>
+                        <group string="Identité">
+                            <field name="ensiasd_cne" required="1"/>
+                            <field name="ensiasd_cin"/>
+                            <field name="ensiasd_gender"/>
+                            <field name="ensiasd_birthdate"/>
+                        </group>
+                        <group string="Scolarité">
+                            <field name="ensiasd_filiere_id" required="1"/>
+                            <field name="ensiasd_enrollment_date"/>
+                            <field name="ensiasd_average"/>
+                        </group>
+                        <group string="Coordonnées">
+                            <field name="email" widget="email"/>
+                            <field name="phone" widget="phone"/>
+                            <field name="street"/>
+                            <field name="city"/>
+                            <field name="country_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Notes" name="notes">
+                            <field name="ensiasd_note_ids" readonly="1">
+                                <list>
+                                    <field name="module_id"/>
+                                    <field name="coefficient"/>
+                                    <field name="grade_cc"/>
+                                    <field name="cc_state"/>
+                                    <field name="grade_exam"/>
+                                    <field name="exam_state"/>
+                                    <field name="grade_final"/>
+                                    <field name="result" widget="badge"
+                                           decoration-success="result == 'validated'"
+                                           decoration-danger="result == 'retake'"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="res_partner_view_search_ensiasd_student" model="ir.ui.view">
+        <field name="name">res.partner.view.search.ensiasd.student</field>
+        <field name="model">res.partner</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', '|', ('name', 'ilike', self), ('ensiasd_cne', 'ilike', self), ('email', 'ilike', self)]"/>
+                <field name="ensiasd_filiere_id"/>
+                <separator/>
+                <filter string="Sans compte utilisateur" name="no_user" domain="[('user_ids', '=', False)]"/>
+                <filter string="Sans téléphone" name="no_phone" domain="[('phone', '=', False)]"/>
+                <group>
+                    <filter string="Filière" name="group_filiere" context="{'group_by': 'ensiasd_filiere_id'}"/>
+                    <filter string="Ville" name="group_city" context="{'group_by': 'city'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="res_partner_action_student" model="ir.actions.act_window">
+        <field name="name">Étudiants</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('ensiasd_is_student', '=', True)]</field>
+        <field name="context">{'default_ensiasd_is_student': True, 'default_is_company': False}</field>
+        <field name="search_view_id" ref="res_partner_view_search_ensiasd_student"/>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'list', 'view_id': ref('res_partner_view_list_ensiasd_student')}),
+            Command.create({'view_mode': 'form', 'view_id': ref('res_partner_view_form_ensiasd_student')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Aucun étudiant</p>
+            <p>Importez le fichier 05_res.partner_etudiants.csv produit par le script de migration.</p>
+        </field>
+    </record>
+</odoo>

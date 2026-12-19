@@ -1,0 +1,11 @@
+id,name,ensiasd_is_teacher,ensiasd_code,ensiasd_grade,job_title,department_id/id,work_email,mobile_phone,ensiasd_hire_date
+ensiasd_prof_p01,Karim AMRANI,True,P01,ph,Professeur Habilité,ensiasd_dep_informatique,karim.a@uiz.ac.ma,+212600335003,2018-09-03
+ensiasd_prof_p02,Salma BENNIS,True,P02,,Enseignant-chercheur,ensiasd_dep_languesetcommunication,salma.b@uiz.ac.ma,+212600927066,2021-09-06
+ensiasd_prof_p03,Youssef EL FASSI,True,P03,ph,Professeur Habilité,ensiasd_dep_informatique,youssef.e@uiz.ac.ma,+212600938273,2019-10-01
+ensiasd_prof_p04,Rachid OUHAMMOU,True,P04,pes,Professeur de l'Enseignement Supérieur,ensiasd_dep_iaetsciencesdesdonnees,rachid.o@uiz.ac.ma,+212700821426,2017-09-04
+ensiasd_prof_p05,Nadia TAZI,True,P05,pa,Professeur Assistant,ensiasd_dep_iaetsciencesdesdonnees,nadia.t@uiz.ac.ma,+212700787507,2022-09-05
+ensiasd_prof_p06,Omar BERRADA,True,P06,ph,Professeur Habilité,ensiasd_dep_mathematiques,omar.b@uiz.ac.ma,+212700251589,2020-09-07
+ensiasd_prof_p07,Hicham AIT LAHCEN,True,P07,pes,Professeur de l'Enseignement Supérieur,ensiasd_dep_cybersecurite,hicham.a@uiz.ac.ma,+212600644039,2018-02-12
+ensiasd_prof_p08,Sanae CHRAIBI,True,P08,pa,Professeur Assistant,ensiasd_dep_cybersecurite,sanae.c@uiz.ac.ma,+212600116115,2023-01-09
+ensiasd_prof_p09,Driss MANSOURI,True,P09,pa,Professeur Assistant,ensiasd_dep_informatique,driss.m@uiz.ac.ma,,2023-09-04
+ensiasd_prof_p10,Imane LAMRANI,True,P10,ph,Professeur Habilité,ensiasd_dep_informatique,imane.l@uiz.ac.ma,+212600471497,2021-02-01

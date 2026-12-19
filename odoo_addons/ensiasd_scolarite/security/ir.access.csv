@@ -1,0 +1,17 @@
+id,name,model_id,group_id/id,operation,domain
+access_ensiasd_filiere_user,Filière : lecture (utilisateurs internes),ensiasd.filiere,base.group_user,r,
+access_ensiasd_filiere_admin,Filière : scolarité,ensiasd.filiere,group_ensiasd_admin,crud,
+access_ensiasd_module_user,Module : lecture (utilisateurs internes),ensiasd.module,base.group_user,r,
+access_ensiasd_module_admin,Module : scolarité,ensiasd.module,group_ensiasd_admin,crud,
+access_ensiasd_seance_user,Séance : lecture (utilisateurs internes),ensiasd.seance,base.group_user,r,
+access_ensiasd_seance_admin,Séance : scolarité,ensiasd.seance,group_ensiasd_admin,crud,
+access_ensiasd_evaluation_user,Évaluation : lecture (utilisateurs internes),ensiasd.evaluation,base.group_user,r,
+access_ensiasd_evaluation_admin,Évaluation : scolarité,ensiasd.evaluation,group_ensiasd_admin,crud,
+access_ensiasd_note_student,Note : l'étudiant lit ses propres notes,ensiasd.note,group_ensiasd_student,r,"[('student_id', '=', user.partner_id.id)]"
+access_ensiasd_note_teacher,Note : l'enseignant gère les notes de ses modules,ensiasd.note,group_ensiasd_teacher,cru,"[('module_id.teacher_ids.user_id', '=', user.id)]"
+access_ensiasd_note_admin,Note : scolarité,ensiasd.note,group_ensiasd_admin,crud,
+access_ensiasd_cours_student,Cours : l'étudiant lit les résumés publiés de sa filière,ensiasd.cours,group_ensiasd_student,r,"[('is_published', '=', True), ('module_id.filiere_ids', 'in', user.partner_id.ensiasd_filiere_id.ids)]"
+access_ensiasd_cours_teacher_read,Cours : l'enseignant lit tous les cours,ensiasd.cours,group_ensiasd_teacher,r,
+access_ensiasd_cours_teacher_own,Cours : l'enseignant gère ses propres cours,ensiasd.cours,group_ensiasd_teacher,cud,"[('teacher_id.user_id', '=', user.id)]"
+access_ensiasd_cours_admin,Cours : scolarité,ensiasd.cours,group_ensiasd_admin,crud,
+access_ensiasd_seance_calendar_wizard_admin,Assistant agenda : scolarité,ensiasd.seance.calendar.wizard,group_ensiasd_admin,crud,

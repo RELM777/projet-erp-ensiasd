@@ -1,0 +1,62 @@
+{
+  "reference": "La cryptographie vise la confidentialité, l'intégrité, l'authentification et la non-répudiation. Le chiffrement symétrique utilise une même clé secrète pour chiffrer et déchiffrer ; AES, l'algorithme de référence, chiffre des blocs de 128 bits avec des clés de 128, 192 ou 256 bits. Il est rapide mais pose le problème de la distribution des clés. Le chiffrement asymétrique utilise une clé publique et une clé privée ; RSA repose sur la difficulté de factoriser le produit de deux grands nombres premiers, mais il est plus lent. On combine les deux dans le chiffrement hybride, principe de TLS, où une clé de session symétrique est échangée par chiffrement asymétrique. La signature numérique chiffre avec la clé privée une empreinte du message calculée par une fonction de hachage comme SHA-256 et se vérifie avec la clé publique.",
+  "faits": [
+    [
+      "confidentialité",
+      "confidentialite"
+    ],
+    [
+      "intégrité",
+      "integrite"
+    ],
+    [
+      "authentification"
+    ],
+    [
+      "non-répudiation",
+      "non-repudiation",
+      "non répudiation"
+    ],
+    [
+      "aes"
+    ],
+    [
+      "128"
+    ],
+    [
+      "distribution des clés",
+      "distribution des cles",
+      "échange des clés",
+      "partage de la clé",
+      "canal sûr"
+    ],
+    [
+      "clé publique",
+      "cle publique"
+    ],
+    [
+      "clé privée",
+      "cle privee"
+    ],
+    [
+      "rsa"
+    ],
+    [
+      "factoris"
+    ],
+    [
+      "hybride"
+    ],
+    [
+      "tls"
+    ],
+    [
+      "signature"
+    ],
+    [
+      "sha-256",
+      "sha256",
+      "hachage"
+    ]
+  ]
+}

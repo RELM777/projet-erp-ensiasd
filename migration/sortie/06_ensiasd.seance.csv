@@ -1,0 +1,44 @@
+id,teacher_id/id,module_id/id,filiere_id/id,weekday,hour_start,hour_end,room,session_type
+ensiasd_seance_l2,ensiasd_prof_p01,ensiasd_mod_m01,ensiasd_fil_sdbdia,1,8.5,10.25,Labo Info 2,tp
+ensiasd_seance_l4,ensiasd_prof_p01,ensiasd_mod_m01,ensiasd_fil_il,2,10.5,12.25,Labo Info 3,tp
+ensiasd_seance_l5,ensiasd_prof_p01,ensiasd_mod_m01,ensiasd_fil_sdbdia,3,8.5,10.25,Amphi A,cours
+ensiasd_seance_l6,ensiasd_prof_p01,ensiasd_mod_m01,ensiasd_fil_sitcn,3,16,17.75,,tp
+ensiasd_seance_l7,ensiasd_prof_p01,ensiasd_mod_m01,ensiasd_fil_il,4,16,17.75,Amphi A,cours
+ensiasd_seance_l8,ensiasd_prof_p02,ensiasd_mod_m02,ensiasd_fil_sdbdia,1,10.5,12.25,,cours
+ensiasd_seance_l9,ensiasd_prof_p02,ensiasd_mod_m02,ensiasd_fil_sitcn,2,8.5,10.25,Salle 1,td
+ensiasd_seance_l10,ensiasd_prof_p02,ensiasd_mod_m02,ensiasd_fil_sdbdia,2,16,17.75,Salle 2,td
+ensiasd_seance_l11,ensiasd_prof_p02,ensiasd_mod_m02,ensiasd_fil_il,3,10.5,12.25,Salle 3,td
+ensiasd_seance_l12,ensiasd_prof_p02,ensiasd_mod_m02,ensiasd_fil_sitcn,3,14,15.75,Amphi A,cours
+ensiasd_seance_l13,ensiasd_prof_p02,ensiasd_mod_m02,ensiasd_fil_il,4,14,15.75,Salle 2,cours
+ensiasd_seance_l14,ensiasd_prof_p03,ensiasd_mod_m03,ensiasd_fil_il,0,10.5,12.25,Labo Info 1,tp
+ensiasd_seance_l15,ensiasd_prof_p03,ensiasd_mod_m03,ensiasd_fil_sitcn,0,16,17.75,Salle 2,cours
+ensiasd_seance_l16,ensiasd_prof_p03,ensiasd_mod_m03,ensiasd_fil_sdbdia,1,14,15.75,Amphi A,cours
+ensiasd_seance_l17,ensiasd_prof_p03,ensiasd_mod_m03,ensiasd_fil_sitcn,2,14,15.75,Labo Info 2,tp
+ensiasd_seance_l18,ensiasd_prof_p03,ensiasd_mod_m03,ensiasd_fil_il,2,16,17.75,Amphi B,cours
+ensiasd_seance_l19,ensiasd_prof_p03,ensiasd_mod_m03,ensiasd_fil_sdbdia,3,14,15.75,Labo Info 1,tp
+ensiasd_seance_l20,ensiasd_prof_p03,ensiasd_mod_m11,ensiasd_fil_il,4,8.5,10.25,Salle 2,td
+ensiasd_seance_l21,ensiasd_prof_p03,ensiasd_mod_m11,ensiasd_fil_il,4,10.5,12.25,Salle 2,cours
+ensiasd_seance_l23,ensiasd_prof_p04,ensiasd_mod_m04,ensiasd_fil_sdbdia,1,16,17.75,Amphi B,cours
+ensiasd_seance_l24,ensiasd_prof_p04,ensiasd_mod_m04,ensiasd_fil_sdbdia,3,10.5,12.25,Labo Info 1,tp
+ensiasd_seance_l25,ensiasd_prof_p05,ensiasd_mod_m05,ensiasd_fil_sdbdia,0,10.5,12.25,Salle 2,cours
+ensiasd_seance_l26,ensiasd_prof_p05,ensiasd_mod_m07,ensiasd_fil_sdbdia,0,16,17.75,Labo Info 3,tp
+ensiasd_seance_l27,ensiasd_prof_p05,ensiasd_mod_m07,ensiasd_fil_sitcn,1,8.5,10.25,Amphi B,cours
+ensiasd_seance_l28,ensiasd_prof_p05,ensiasd_mod_m07,ensiasd_fil_sitcn,1,10.5,12.25,,tp
+ensiasd_seance_l29,ensiasd_prof_p05,ensiasd_mod_m05,ensiasd_fil_sdbdia,3,16,17.75,Labo Info 3,tp
+ensiasd_seance_l30,ensiasd_prof_p05,ensiasd_mod_m07,ensiasd_fil_sdbdia,4,14,15.75,Amphi A,cours
+ensiasd_seance_l31,ensiasd_prof_p06,ensiasd_mod_m06,ensiasd_fil_sdbdia,2,10.5,12.25,Amphi B,cours
+ensiasd_seance_l32,ensiasd_prof_p06,ensiasd_mod_m06,ensiasd_fil_sdbdia,4,16,17.75,Salle 3,td
+ensiasd_seance_l33,ensiasd_prof_p07,ensiasd_mod_m08,ensiasd_fil_sitcn,1,16,17.75,Salle 2,td
+ensiasd_seance_l34,ensiasd_prof_p07,ensiasd_mod_m08,ensiasd_fil_sitcn,2,16,17.75,Amphi A,cours
+ensiasd_seance_l35,ensiasd_prof_p08,ensiasd_mod_m14,ensiasd_fil_sitcn,0,8.5,10.25,Amphi A,cours
+ensiasd_seance_l36,ensiasd_prof_p08,ensiasd_mod_m14,ensiasd_fil_il,2,14,15.75,Amphi A,cours
+ensiasd_seance_l37,ensiasd_prof_p08,ensiasd_mod_m14,ensiasd_fil_il,3,8.5,10.25,Salle 1,td
+ensiasd_seance_l38,ensiasd_prof_p08,ensiasd_mod_m14,ensiasd_fil_sitcn,4,8.5,10.25,Salle 1,td
+ensiasd_seance_l39,ensiasd_prof_p08,ensiasd_mod_m09,ensiasd_fil_sitcn,4,10.5,12.25,Labo Info 1,tp
+ensiasd_seance_l40,ensiasd_prof_p08,ensiasd_mod_m09,ensiasd_fil_sitcn,4,14,15.75,Amphi B,cours
+ensiasd_seance_l41,ensiasd_prof_p09,ensiasd_mod_m10,ensiasd_fil_sitcn,2,10.5,12.25,Salle 1,cours
+ensiasd_seance_l42,ensiasd_prof_p09,ensiasd_mod_m10,ensiasd_fil_sitcn,3,10.5,12.25,Labo Info 2,tp
+ensiasd_seance_l43,ensiasd_prof_p10,ensiasd_mod_m13,ensiasd_fil_il,0,14,15.75,Salle 2,cours
+ensiasd_seance_l44,ensiasd_prof_p10,ensiasd_mod_m12,ensiasd_fil_il,1,16,17.75,Labo Info 2,tp
+ensiasd_seance_l45,ensiasd_prof_p10,ensiasd_mod_m13,ensiasd_fil_il,2,8.5,10.25,Labo Info 2,tp
+ensiasd_seance_l46,ensiasd_prof_p10,ensiasd_mod_m12,ensiasd_fil_il,3,16,17.75,Amphi B,cours

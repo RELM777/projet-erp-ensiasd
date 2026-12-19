@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ensiasd_cours_view_kanban" model="ir.ui.view">
+        <field name="name">ensiasd.cours.view.kanban</field>
+        <field name="model">ensiasd.cours</field>
+        <field name="arch" type="xml">
+            <kanban sample="1">
+                <field name="summary_state"/>
+                <field name="is_published"/>
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bold fs-5"/>
+                        <field name="module_id" class="text-muted"/>
+                        <field name="filiere_ids" widget="many2many_tags"/>
+                        <footer class="pt-1">
+                            <field name="teacher_id" widget="many2one_avatar_employee"/>
+                            <div class="ms-auto">
+                                <span t-if="record.is_published.raw_value" class="badge text-bg-success">Publié</span>
+                                <span t-elif="record.summary_state.raw_value == 'done'" class="badge text-bg-info">Résumé prêt</span>
+                                <span t-elif="record.summary_state.raw_value == 'outdated'" class="badge text-bg-warning">À régénérer</span>
+                                <span t-elif="record.summary_state.raw_value == 'error'" class="badge text-bg-danger">Erreur IA</span>
+                                <span t-else="" class="badge text-bg-secondary">À générer</span>
+                            </div>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="ensiasd_cours_view_list" model="ir.ui.view">
+        <field name="name">ensiasd.cours.view.list</field>
+        <field name="model">ensiasd.cours</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="module_id"/>
+                <field name="filiere_ids" widget="many2many_tags" optional="show"/>
+                <field name="teacher_id" widget="many2one_avatar_employee"/>
+                <field name="summary_state" widget="badge"
+                       decoration-success="summary_state == 'done'"
+                       decoration-warning="summary_state == 'outdated'"
+                       decoration-danger="summary_state == 'error'"/>
+                <field name="is_published"/>
+                <field name="published_date" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="ensiasd_cours_view_form" model="ir.ui.view">
+        <field name="name">ensiasd.cours.view.form</field>
+        <field name="model">ensiasd.cours</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_generate_summary" type="object" string="Générer le résumé (IA)"
+                            icon="autorenew" class="btn-primary"
+                            groups="ensiasd_scolarite.group_ensiasd_teacher"
+                            invisible="not document or summary_state == 'done'"/>
+                    <button name="action_generate_summary" type="object" string="Régénérer"
+                            icon="autorenew" groups="ensiasd_scolarite.group_ensiasd_teacher"
+                            invisible="summary_state != 'done'"
+                            confirm="Le résumé actuel (et vos éventuelles corrections) sera remplacé. Continuer ?"/>
+                    <button name="action_publish" type="object" string="Publier aux étudiants" icon="public"
+                            class="btn-primary" groups="ensiasd_scolarite.group_ensiasd_teacher"
+                            invisible="summary_state != 'done' or is_published"/>
+                    <button name="action_unpublish" type="object" string="Retirer la publication" icon="visibility_off"
+                            groups="ensiasd_scolarite.group_ensiasd_teacher" invisible="not is_published"/>
+                    <field name="summary_state" widget="statusbar" statusbar_visible="none,done"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-danger" role="alert" invisible="summary_state != 'error'">
+                        <strong>La génération a échoué : </strong><field name="summary_error" class="d-inline"/>
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="summary_state != 'outdated'">
+                        Le support a été remplacé : régénérez le résumé avant de le republier.
+                    </div>
+                    <widget name="web_ribbon" title="Publié" bg_color="text-bg-success" invisible="not is_published"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="ex. Chapitre 2 - Régression linéaire"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="module_id"/>
+                            <field name="filiere_ids" widget="many2many_tags"/>
+                            <field name="teacher_id"/>
+                        </group>
+                        <group>
+                            <field name="document" filename="document_name"/>
+                            <field name="document_name" invisible="1"/>
+                            <field name="summary_date" invisible="not summary_date"/>
+                            <field name="summary_model" invisible="not summary_model"/>
+                            <field name="is_published" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="description" placeholder="Objectifs, prérequis, remarques..."/>
+                    <notebook>
+                        <page string="Résumé IA" name="summary">
+                            <field name="summary" placeholder="Le résumé apparaîtra ici après la génération."/>
+                        </page>
+                        <page string="Qualité du résumé" name="quality"
+                              groups="ensiasd_scolarite.group_ensiasd_teacher" invisible="summary_state == 'none'">
+                            <group>
+                                <group string="Métriques automatiques">
+                                    <field name="summary_method"/>
+                                    <field name="source_word_count"/>
+                                    <field name="summary_word_count"/>
+                                    <field name="compression_ratio"/>
+                                    <field name="keyword_coverage"/>
+                                    <field name="generation_time"/>
+                                    <field name="api_calls"/>
+                                    <field name="prompt_tokens"/>
+                                    <field name="output_tokens"/>
+                                </group>
+                                <group string="Évaluation par l'enseignant">
+                                    <field name="eval_fidelity"/>
+                                    <field name="eval_coverage"/>
+                                    <field name="eval_clarity"/>
+                                    <field name="eval_hallucination"/>
+                                    <field name="eval_score"/>
+                                </group>
+                            </group>
+                            <field name="eval_comment" placeholder="Erreurs relevées, notions oubliées, limites constatées..."/>
+                        </page>
+                        <page string="Texte extrait" name="extracted_text"
+                              groups="ensiasd_scolarite.group_ensiasd_teacher" invisible="not extracted_text">
+                            <field name="extracted_text"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="ensiasd_cours_view_search" model="ir.ui.view">
+        <field name="name">ensiasd.cours.view.search</field>
+        <field name="model">ensiasd.cours</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="module_id"/>
+                <field name="teacher_id"/>
+                <field name="filiere_ids"/>
+                <separator/>
+                <filter string="Mes cours" name="my_courses" domain="[('teacher_id.user_id', '=', uid)]"
+                        groups="ensiasd_scolarite.group_ensiasd_teacher"/>
+                <filter string="Publiés" name="published" domain="[('is_published', '=', True)]"/>
+                <filter string="À générer / régénérer" name="to_generate" domain="[('summary_state', 'in', ('none', 'outdated', 'error'))]"/>
+                <group>
+                    <filter string="Module" name="group_module" context="{'group_by': 'module_id'}"/>
+                    <filter string="Enseignant" name="group_teacher" context="{'group_by': 'teacher_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="ensiasd_cours_action" model="ir.actions.act_window">
+        <field name="name">Cours et résumés IA</field>
+        <field name="res_model">ensiasd.cours</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Aucun support de cours</p>
+            <p>Enseignants : créez un cours, déposez le support (PDF, DOCX, PPTX ou TXT),
+               cliquez sur « Générer le résumé (IA) », relisez puis publiez.</p>
+            <p>Étudiants : les résumés publiés pour votre filière apparaissent ici.</p>
+        </field>
+    </record>
+
+    <!-- Analyse de la qualité des résumés (rapport, section 4) -->
+    <record id="ensiasd_cours_view_list_quality" model="ir.ui.view">
+        <field name="name">ensiasd.cours.view.list.quality</field>
+        <field name="model">ensiasd.cours</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="module_id"/>
+                <field name="summary_model"/>
+                <field name="summary_method"/>
+                <field name="source_word_count"/>
+                <field name="summary_word_count"/>
+                <field name="compression_ratio"/>
+                <field name="keyword_coverage"/>
+                <field name="generation_time"/>
+                <field name="eval_fidelity"/>
+                <field name="eval_coverage"/>
+                <field name="eval_clarity"/>
+                <field name="eval_hallucination"/>
+                <field name="eval_score"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="ensiasd_cours_view_pivot_quality" model="ir.ui.view">
+        <field name="name">ensiasd.cours.view.pivot.quality</field>
+        <field name="model">ensiasd.cours</field>
+        <field name="arch" type="xml">
+            <pivot string="Qualité des résumés">
+                <field name="summary_model" type="row"/>
+                <field name="compression_ratio" type="measure"/>
+                <field name="keyword_coverage" type="measure"/>
+                <field name="eval_score" type="measure"/>
+                <field name="generation_time" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="ensiasd_cours_action_quality" model="ir.actions.act_window">
+        <field name="name">Qualité des résumés</field>
+        <field name="res_model">ensiasd.cours</field>
+        <field name="view_mode">list,pivot,form</field>
+        <field name="domain">[('summary_state', '=', 'done')]</field>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'list', 'view_id': ref('ensiasd_cours_view_list_quality')}),
+            Command.create({'view_mode': 'pivot', 'view_id': ref('ensiasd_cours_view_pivot_quality')})]"/>
+    </record>
+</odoo>

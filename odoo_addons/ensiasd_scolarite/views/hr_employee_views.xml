@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_employee_form" model="ir.ui.view">
+        <field name="name">hr.employee.form.inherit.ensiasd</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <page name="work_information" position="before">
+                <page name="ensiasd_teaching" string="Enseignement ENSIASD">
+                    <group>
+                        <group>
+                            <field name="ensiasd_is_teacher"/>
+                            <field name="ensiasd_code" invisible="not ensiasd_is_teacher"/>
+                            <field name="ensiasd_grade" invisible="not ensiasd_is_teacher"/>
+                            <field name="ensiasd_hire_date" invisible="not ensiasd_is_teacher"/>
+                        </group>
+                        <group invisible="not ensiasd_is_teacher">
+                            <field name="ensiasd_module_ids" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                    <button name="action_ensiasd_create_user" type="object" string="Créer le compte utilisateur enseignant"
+                            class="btn-secondary" groups="ensiasd_scolarite.group_ensiasd_admin"
+                            invisible="not ensiasd_is_teacher or user_id"/>
+                </page>
+            </page>
+        </field>
+    </record>
+
+    <record id="hr_employee_view_list_ensiasd_teacher" model="ir.ui.view">
+        <field name="name">hr.employee.view.list.ensiasd.teacher</field>
+        <field name="model">hr.employee</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <list>
+                <header>
+                    <button name="action_ensiasd_create_user" type="object" string="Créer les comptes utilisateurs"
+                            groups="ensiasd_scolarite.group_ensiasd_admin"/>
+                </header>
+                <field name="ensiasd_code"/>
+                <field name="name"/>
+                <field name="ensiasd_grade"/>
+                <field name="department_id"/>
+                <field name="ensiasd_module_ids" widget="many2many_tags"/>
+                <field name="work_email"/>
+                <field name="mobile_phone" optional="hide"/>
+                <field name="user_id" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hr_employee_action_ensiasd_teacher" model="ir.actions.act_window">
+        <field name="name">Enseignants</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="domain">[('ensiasd_is_teacher', '=', True)]</field>
+        <field name="context">{'default_ensiasd_is_teacher': True}</field>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'list', 'view_id': ref('hr_employee_view_list_ensiasd_teacher')})]"/>
+    </record>
+</odoo>

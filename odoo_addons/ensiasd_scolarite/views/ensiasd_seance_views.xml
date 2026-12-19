@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ensiasd_seance_view_list" model="ir.ui.view">
+        <field name="name">ensiasd.seance.view.list</field>
+        <field name="model">ensiasd.seance</field>
+        <field name="arch" type="xml">
+            <list default_group_by="weekday">
+                <header>
+                    <button name="action_open_calendar_wizard" type="object" string="Générer l'agenda"
+                            display="always" groups="ensiasd_scolarite.group_ensiasd_admin"/>
+                </header>
+                <field name="weekday"/>
+                <field name="hour_start" widget="float_time"/>
+                <field name="hour_end" widget="float_time"/>
+                <field name="filiere_id"/>
+                <field name="module_id"/>
+                <field name="session_type" widget="badge"/>
+                <field name="teacher_id" widget="many2one_avatar_employee"/>
+                <field name="room"/>
+                <field name="calendar_event_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="ensiasd_seance_view_form" model="ir.ui.view">
+        <field name="name">ensiasd.seance.view.form</field>
+        <field name="model">ensiasd.seance</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="filiere_id"/>
+                            <field name="module_id" domain="[('filiere_ids', 'in', filiere_id)]"/>
+                            <field name="session_type"/>
+                            <field name="teacher_id"/>
+                        </group>
+                        <group>
+                            <field name="weekday"/>
+                            <field name="hour_start" widget="float_time"/>
+                            <field name="hour_end" widget="float_time"/>
+                            <field name="room"/>
+                            <field name="calendar_event_id"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="ensiasd_seance_view_search" model="ir.ui.view">
+        <field name="name">ensiasd.seance.view.search</field>
+        <field name="model">ensiasd.seance</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="filiere_id"/>
+                <field name="module_id"/>
+                <field name="teacher_id"/>
+                <field name="room"/>
+                <separator/>
+                <filter string="Sans salle" name="no_room" domain="[('room', '=', False)]"/>
+                <group>
+                    <filter string="Jour" name="group_weekday" context="{'group_by': 'weekday'}"/>
+                    <filter string="Filière" name="group_filiere" context="{'group_by': 'filiere_id'}"/>
+                    <filter string="Enseignant" name="group_teacher" context="{'group_by': 'teacher_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="ensiasd_seance_view_pivot" model="ir.ui.view">
+        <field name="name">ensiasd.seance.view.pivot</field>
+        <field name="model">ensiasd.seance</field>
+        <field name="arch" type="xml">
+            <pivot string="Charge d'enseignement">
+                <field name="teacher_id" type="row"/>
+                <field name="session_type" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="ensiasd_seance_action" model="ir.actions.act_window">
+        <field name="name">Emploi du temps</field>
+        <field name="res_model">ensiasd.seance</field>
+        <field name="view_mode">list,form,pivot</field>
+    </record>
+</odoo>

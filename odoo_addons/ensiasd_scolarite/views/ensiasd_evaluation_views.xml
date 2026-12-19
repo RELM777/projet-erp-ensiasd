@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ensiasd_evaluation_view_list" model="ir.ui.view">
+        <field name="name">ensiasd.evaluation.view.list</field>
+        <field name="model">ensiasd.evaluation</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="evaluation_type" widget="badge"
+                       decoration-info="evaluation_type == 'controle'" decoration-warning="evaluation_type == 'examen'"/>
+                <field name="filiere_id"/>
+                <field name="module_id"/>
+                <field name="date_start"/>
+                <field name="duration"/>
+                <field name="room"/>
+                <field name="supervisor_ids" widget="many2many_tags"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="ensiasd_evaluation_view_form" model="ir.ui.view">
+        <field name="name">ensiasd.evaluation.view.form</field>
+        <field name="model">ensiasd.evaluation</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_calendar_event" type="object" class="oe_stat_button"
+                                icon="calendar_today" string="Agenda" invisible="not calendar_event_id"/>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="ex. CC01"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="evaluation_type" widget="radio" options="{'horizontal': true}"/>
+                            <field name="filiere_id"/>
+                            <field name="module_id" domain="[('filiere_ids', 'in', filiere_id)]"/>
+                        </group>
+                        <group>
+                            <field name="date_start"/>
+                            <field name="duration"/>
+                            <field name="date_end"/>
+                            <field name="room"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="supervisor_ids" widget="many2many_avatar_employee"/>
+                        <field name="calendar_event_id" invisible="1"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="ensiasd_evaluation_view_calendar" model="ir.ui.view">
+        <field name="name">ensiasd.evaluation.view.calendar</field>
+        <field name="model">ensiasd.evaluation</field>
+        <field name="arch" type="xml">
+            <calendar string="Calendrier des évaluations" date_start="date_start" date_stop="date_end"
+                      color="filiere_id" mode="week" event_open_popup="1" quick_create="0">
+                <field name="evaluation_type"/>
+                <field name="module_id"/>
+                <field name="room"/>
+                <field name="supervisor_ids" widget="many2many_tags"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="ensiasd_evaluation_view_search" model="ir.ui.view">
+        <field name="name">ensiasd.evaluation.view.search</field>
+        <field name="model">ensiasd.evaluation</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="filiere_id"/>
+                <field name="module_id"/>
+                <field name="supervisor_ids"/>
+                <separator/>
+                <filter string="Contrôles" name="controle" domain="[('evaluation_type', '=', 'controle')]"/>
+                <filter string="Examens" name="examen" domain="[('evaluation_type', '=', 'examen')]"/>
+                <separator/>
+                <filter string="Sans salle" name="no_room" domain="[('room', '=', False)]"/>
+                <group>
+                    <filter string="Filière" name="group_filiere" context="{'group_by': 'filiere_id'}"/>
+                    <filter string="Type" name="group_type" context="{'group_by': 'evaluation_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="ensiasd_evaluation_action" model="ir.actions.act_window">
+        <field name="name">Contrôles et examens</field>
+        <field name="res_model">ensiasd.evaluation</field>
+        <field name="view_mode">list,calendar,form</field>
+    </record>
+</odoo>

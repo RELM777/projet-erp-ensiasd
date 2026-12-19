@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="ensiasd_menu_root" name="Scolarité" sequence="30"
+              web_icon="ensiasd_scolarite,static/description/icon.png"
+              groups="group_ensiasd_student,group_ensiasd_teacher"/>
+
+    <menuitem id="ensiasd_cours_menu" name="Cours et résumés IA" parent="ensiasd_menu_root"
+              action="ensiasd_cours_action" sequence="10"/>
+    <menuitem id="ensiasd_note_menu" name="Notes" parent="ensiasd_menu_root"
+              action="ensiasd_note_action" sequence="20"/>
+
+    <menuitem id="ensiasd_planning_menu" name="Planning" parent="ensiasd_menu_root" sequence="30"/>
+    <menuitem id="ensiasd_seance_menu" name="Emploi du temps" parent="ensiasd_planning_menu"
+              action="ensiasd_seance_action" sequence="10"/>
+    <menuitem id="ensiasd_evaluation_menu" name="Contrôles et examens" parent="ensiasd_planning_menu"
+              action="ensiasd_evaluation_action" sequence="20"/>
+
+    <menuitem id="ensiasd_people_menu" name="Annuaire" parent="ensiasd_menu_root" sequence="40"
+              groups="group_ensiasd_teacher"/>
+    <menuitem id="ensiasd_student_menu" name="Étudiants" parent="ensiasd_people_menu"
+              action="res_partner_action_student" sequence="10"/>
+    <menuitem id="ensiasd_teacher_menu" name="Enseignants" parent="ensiasd_people_menu"
+              action="hr_employee_action_ensiasd_teacher" sequence="20" groups="group_ensiasd_admin"/>
+
+    <menuitem id="ensiasd_reporting_menu" name="Analyse" parent="ensiasd_menu_root" sequence="50"
+              groups="group_ensiasd_teacher"/>
+    <menuitem id="ensiasd_cours_quality_menu" name="Qualité des résumés IA" parent="ensiasd_reporting_menu"
+              action="ensiasd_cours_action_quality" sequence="10"/>
+
+    <menuitem id="ensiasd_config_menu" name="Configuration" parent="ensiasd_menu_root" sequence="90"
+              groups="group_ensiasd_admin"/>
+    <menuitem id="ensiasd_settings_menu" name="Paramètres" parent="ensiasd_config_menu"
+              action="res_config_settings_action_ensiasd" sequence="1"/>
+    <menuitem id="ensiasd_filiere_menu" name="Filières" parent="ensiasd_config_menu"
+              action="ensiasd_filiere_action" sequence="10"/>
+    <menuitem id="ensiasd_module_menu" name="Modules" parent="ensiasd_config_menu"
+              action="ensiasd_module_action" sequence="20"/>
+</odoo>

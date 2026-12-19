@@ -1,0 +1,56 @@
+{
+  "reference": "Un ERP est un progiciel de gestion intégré qui regroupe toutes les fonctions de gestion (finance, achats, ventes, stocks, production, RH) autour d'une base de données unique, ce qui garantit l'unicité de la donnée et supprime les doubles saisies. Il est modulaire, paramétrable et assure la traçabilité des opérations. Ses avantages sont la fiabilité des données, des traitements plus rapides, une vision consolidée et des processus standardisés ; ses limites sont le coût, la rigidité de certains processus et la résistance au changement. Un projet ERP enchaîne cadrage, choix de la solution, conception, paramétrage, développements spécifiques, migration des données (nettoyage, mapping, import, contrôle qualité), tests et recette, puis déploiement avec conduite du changement. Odoo est un ERP open source organisé en applications extensibles par des modules Python.",
+  "faits": [
+    [
+      "base de données unique",
+      "base unique",
+      "base de donnees unique"
+    ],
+    [
+      "unicité",
+      "unicite",
+      "double saisie",
+      "doubles saisies"
+    ],
+    [
+      "modulaire",
+      "modules"
+    ],
+    [
+      "paramétrable",
+      "parametrable",
+      "paramétrage",
+      "configuration"
+    ],
+    [
+      "traçabilité",
+      "tracabilite",
+      "historis"
+    ],
+    [
+      "coût",
+      "cout"
+    ],
+    [
+      "résistance au changement",
+      "resistance au changement"
+    ],
+    [
+      "migration"
+    ],
+    [
+      "mapping",
+      "correspondance"
+    ],
+    [
+      "recette",
+      "tests"
+    ],
+    [
+      "conduite du changement"
+    ],
+    [
+      "odoo"
+    ]
+  ]
+}
