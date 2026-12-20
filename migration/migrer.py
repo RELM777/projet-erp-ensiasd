@@ -5,13 +5,17 @@ Migration des 7 fichiers Excel de l'ENSIASD Taroudant vers Odoo 20.
 Étapes : lecture -> nettoyage -> dédoublonnage -> contrôles de cohérence
 -> mapping vers les modèles Odoo -> CSV d'import + rapport qualité.
 
+Les classeurs sont chargés dans des DataFrames pandas ; les règles de
+nettoyage s'appliquent ligne par ligne pour tracer chaque correction
+(fichier, ligne Excel, valeur avant/après) ; les CSV d'import et les
+synthèses du rapport qualité sont produits avec pandas.
+
 Usage :
     python3 migrer.py [dossier_source] [dossier_sortie]
 
 Par défaut : ./donnees_source  ->  ./sortie
-Dépendance : openpyxl (pip install openpyxl)
+Dépendances : pandas, openpyxl (pip install pandas openpyxl)
 """
-import csv
 import datetime as dt
 import difflib
 import os
@@ -21,6 +25,7 @@ import unicodedata
 from collections import Counter, OrderedDict, defaultdict
 
 import openpyxl
+import pandas as pd
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
@@ -303,15 +308,21 @@ def chevauche(a1, a2, b1, b2):
 
 
 def lire(fichier, feuille=None):
-    wb = openpyxl.load_workbook(fichier, data_only=False)
-    ws = wb[feuille] if feuille else wb.worksheets[0]
-    lignes = list(ws.iter_rows(values_only=True))
-    entete = [str(c).strip() if c is not None else "" for c in lignes[0]]
+    """Charge une feuille Excel avec pandas.
+
+    Renvoie une liste de (numéro de ligne Excel, dict colonne -> valeur) ; les cellules
+    vides valent None et les lignes entièrement vides sont ignorées.
+    """
+    df = pd.read_excel(fichier, sheet_name=feuille if feuille else 0, dtype=object, engine="openpyxl")
+    df.columns = [str(c).strip() for c in df.columns]
+    df.index = df.index + 2                     # ligne 1 = en-tête dans Excel
+    df = df.dropna(how="all")                   # lignes entièrement vides
     out = []
-    for i, r in enumerate(lignes[1:], start=2):
-        if all(vide(c) for c in r):
-            continue
-        out.append((i, dict(zip(entete, r))))
+    for i, r in df.iterrows():
+        valeurs = {k: (None if pd.isna(v) else v.to_pydatetime() if isinstance(v, pd.Timestamp) else v)
+                   for k, v in r.items()}
+        if not all(vide(v) for v in valeurs.values()):
+            out.append((int(i), valeurs))
     return out
 
 
@@ -823,8 +834,8 @@ def traiter_notes(src, etu, modules):
             J.stat(fic, "lignes rejetées")
             continue
         fin = r["Note finale"]
-        if isinstance(fin, (int, float)):
-            calc = round(0.4 * (n["cc"] or 0) + 0.6 * (n["ex"] or 0), 2) if n["cc"] is not None and n["ex"] is not None else None
+        calc = round(0.4 * (n["cc"] or 0) + 0.6 * (n["ex"] or 0), 2) if n["cc"] is not None and n["ex"] is not None else None
+        if isinstance(fin, (int, float)) and (calc is None or abs(fin - calc) > 0.005):
             J.corr(fic, ligne, ref, "Note finale", fin, calc,
                    "Valeur saisie en dur incohérente avec la formule 0,4*CC + 0,6*EX : recalculée par Odoo")
         for k, lib in (("cc", "Note contrôle"), ("ex", "Note examen")):
@@ -862,10 +873,8 @@ def xid(prefixe, code):
 
 
 def ecrire_csv(chemin, entetes, lignes):
-    with open(chemin, "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        w.writerow(entetes)
-        w.writerows(lignes)
+    df = pd.DataFrame(list(lignes), columns=entetes, dtype=object)
+    df.to_csv(chemin, index=False, encoding="utf-8", lineterminator="\r\n")
 
 
 def fnum(x):
@@ -988,13 +997,14 @@ def ecrire_rapport(sortie):
         return ws
 
     wb.remove(wb.active)
-    lignes_corrigees = defaultdict(set)
-    for c in J.corrections:
-        lignes_corrigees[c["fichier"]].add(c["ligne"])
+    corr = pd.DataFrame(J.corrections, columns=["fichier", "ligne", "ref", "champ", "avant", "apres",
+                                                "regle", "categorie"])
+    lignes_corrigees = corr.groupby("fichier")["ligne"].nunique()
+    nb_corrections = corr.groupby("fichier").size()
     synth = []
     for fic, st in J.stats.items():
         synth.append([fic, st["lignes lues"], st["doublons supprimés"], st["lignes rejetées"],
-                      len(lignes_corrigees.get(fic, ())), sum(1 for c in J.corrections if c["fichier"] == fic),
+                      int(lignes_corrigees.get(fic, 0)), int(nb_corrections.get(fic, 0)),
                       st["enregistrements importés"]])
     tot = ["TOTAL"] + [sum(r[i] for r in synth) for i in range(1, 7)]
     feuille("Synthèse", ["Fichier", "Lignes lues", "Doublons supprimés", "Lignes rejetées",
@@ -1005,9 +1015,11 @@ def ecrire_rapport(sortie):
             [[c["fichier"], c["ligne"], c["ref"], c["champ"], c["avant"], c["apres"], c["categorie"], c["regle"]]
              for c in J.corrections],
             [30, 10, 14, 20, 30, 30, 20, 70])
-    par_regle = Counter((c["categorie"], re.sub(r"'[^']*'", "'...'", c["regle"])) for c in J.corrections)
+    par_regle = (corr.assign(regle=corr["regle"].str.replace(r"'[^']*'", "'...'", regex=True))
+                 .groupby(["categorie", "regle"]).size().reset_index(name="nombre")
+                 .sort_values(["categorie", "nombre"], ascending=[True, False], kind="stable"))
     feuille("Corrections par règle", ["Catégorie", "Règle", "Nombre"],
-            [[cat, regle, n] for (cat, regle), n in sorted(par_regle.items(), key=lambda x: (x[0][0], -x[1]))],
+            [[r.categorie, r.regle, int(r.nombre)] for r in par_regle.itertuples(index=False)],
             [22, 90, 10])
     feuille("Rejets", ["Fichier", "Ligne Excel", "Référence", "Motif du rejet", "Données d'origine"],
             [[r["fichier"], r["ligne"], r["ref"], r["motif"], r["donnees"]] for r in J.rejets],

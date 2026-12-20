@@ -10,6 +10,7 @@ projet_erp_ensiasd/
 │   ├── donnees_source/              Les 7 fichiers Excel d'origine (avec leurs imperfections)
 │   ├── migrer.py                    Nettoyage + mapping + génération des CSV d'import
 │   ├── importer_odoo.py             Import automatique des CSV dans Odoo (XML-RPC)
+│   ├── creer_comptes_test.py        Comptes de test enseignant et étudiant
 │   └── sortie/                      CSV prêts à importer + rapport_qualite_migration.xlsx
 └── evaluation_ia/
     ├── cours_exemples/              3 supports PDF de test (ERP, Machine Learning, Cryptographie)
@@ -33,9 +34,11 @@ Aucune bibliothèque Python supplémentaire : le module utilise `requests` et `p
 
 ```bash
 cd migration
-pip install openpyxl
+pip install pandas openpyxl
 python3 migrer.py                       # lit donnees_source/, écrit sortie/
 ```
+
+Les classeurs sont chargés avec **pandas** (`read_excel`) ; les règles de nettoyage s'appliquent ligne par ligne pour tracer chaque correction, puis pandas produit les CSV d'import et les synthèses du rapport qualité.
 
 Le script affiche la synthèse et produit :
 
@@ -64,6 +67,24 @@ de créer des doublons.
 Création des comptes : **Scolarité > Annuaire > Étudiants** (ou Enseignants), sélectionner les lignes,
 bouton **Créer les comptes utilisateurs**. Définir ensuite un mot de passe via
 *Paramètres > Utilisateurs > Action > Changer le mot de passe*.
+
+### Comptes de test
+
+Après l'import des données, ce script crée (ou remet à jour) les comptes enseignant et étudiant :
+
+```bash
+cd migration
+python3 creer_comptes_test.py --db <base> --user <login admin> --password <mot de passe admin>
+```
+
+| Rôle | Identifiant | Mot de passe |
+|---|---|---|
+| Administrateur (notre base de démonstration) | `elmouatezrime.11@gmail.com` | `admin123` |
+| Enseignant (Rachid OUHAMMOU, module M04) | `rachid.o@uiz.ac.ma` | `admin123` |
+| Étudiant (Anas ABOULKACEM, filière IL) | `anas.aboulkacem@edu.uiz.ac.ma` | `admin123` |
+
+Sur une nouvelle installation, l'administrateur est le compte choisi à la création de la base.
+Ce sont des mots de passe de **test** : changez-les avant toute mise en production.
 
 ## 4. Configurer l'IA
 
